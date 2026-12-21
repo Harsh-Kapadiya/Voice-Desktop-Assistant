@@ -29,7 +29,7 @@ ESP32 (firmware)  ──plain HTTP + token──▶  Relay server (FastAPI, Azur
                                                                                   Orpheus (text to speech)
 ```
 
-<p align="center"><img src="docs/flowchart.jpg" height="560" alt="Flow chart"></p>
+<p align="center"><img src="docs/Flow cahrt.png" height="560" alt="Flow chart"></p>
 
 **Why a relay server?** An encrypted connection to the AI APIs needs tens of KB of RAM the ESP32 can't spare next to its audio buffer. The server also keeps the API key secret, converts audio for the ESP32, and lets you change the voice, model, personality or wake word without re-flashing.
 
@@ -60,7 +60,7 @@ ESP32 (firmware)  ──plain HTTP + token──▶  Relay server (FastAPI, Azur
 
 BOOT (GPIO0) is push-to-talk and EN restarts the board. See the full diagram below.
 
-<p align="center"><img src="docs/circuit.jpg" height="520" alt="Circuit diagram"></p>
+<p align="center"><img src="docs/circuit diagram.png" height="520" alt="Circuit diagram"></p>
 
 **Precautions:** set the MT3608 to 5.0 V with a multimeter first; never put the battery on the ESP32 3V3 pin; never connect a speaker wire to ground (the PAM8406 output is bridged); join all grounds; a 1000 µF capacitor across the PAM8406 +5V/GND pins reduces supply noise.
 
