@@ -5,8 +5,8 @@ Friday is a low-cost desktop voice assistant built on an **ESP32**. It has anima
 > Built at the National Institute of Technology, Patna.
 
 <p align="center">
-  <img src="docs/photo_front.jpg" height="320" alt="Assembled Friday">
-  <img src="docs/eyes.png" height="320" alt="Eye expressions">
+  <img src="docs/assembaled_front.jpeg" height="320" alt="Assembled Friday">
+  <img src="docs/Answer.jpeg" height="320" alt="Eye expressions">
 </p>
 
 ## Features
@@ -35,28 +35,28 @@ ESP32 (firmware)  ──plain HTTP + token──▶  Relay server (FastAPI, Azur
 
 ## Hardware
 
-| Qty | Component | Notes |
-|---|---|---|
-| 1 | ESP32 dev board (38-pin) | ESP32-WROOM-32 |
-| 1 | SSD1306 OLED | 0.96", 128x64, I2C |
-| 1 | INMP441 microphone | I2S digital MEMS |
-| 1 | PAM8406 amplifier module | stereo class-D, 5 V |
-| 2 | Speakers | 4 Ω, 2.5 W |
-| 1 | LED + 220 Ω resistor | listening indicator |
-| 1 | Li-ion cell + TP4056 + MT3608 | portable power (3.7 V to 5.0 V) |
+| Qty | Component                     | Notes                           |
+| --- | ----------------------------- | ------------------------------- |
+| 1   | ESP32 dev board (38-pin)      | ESP32-WROOM-32                  |
+| 1   | SSD1306 OLED                  | 0.96", 128x64, I2C              |
+| 1   | INMP441 microphone            | I2S digital MEMS                |
+| 1   | PAM8406 amplifier module      | stereo class-D, 5 V             |
+| 2   | Speakers                      | 4 Ω, 2.5 W                      |
+| 1   | LED + 220 Ω resistor          | listening indicator             |
+| 1   | Li-ion cell + TP4056 + MT3608 | portable power (3.7 V to 5.0 V) |
 
 ### Wiring
 
-| Module | Pin | Connects to |
-|---|---|---|
-| INMP441 | VDD / GND / L/R | 3V3 / GND / GND |
-| INMP441 | SCK / WS / SD | GPIO32 / GPIO33 / GPIO35 |
-| OLED | VCC / GND / SDA / SCL | 3V3 / GND / GPIO21 / GPIO22 |
-| PAM8406 | +5V / GND / G in | 5 V rail / GND / GND |
-| PAM8406 | L in + R in (joined) | GPIO25 (DAC) |
-| PAM8406 | L+ L- / R+ R- | Left speaker / Right speaker |
-| LED | anode (via 220 Ω) / cathode | GPIO4 / GND |
-| Battery | to TP4056 B+/B-, OUT to MT3608 IN, MT3608 OUT (5.0 V) | 5 V rail |
+| Module  | Pin                                                   | Connects to                  |
+| ------- | ----------------------------------------------------- | ---------------------------- |
+| INMP441 | VDD / GND / L/R                                       | 3V3 / GND / GND              |
+| INMP441 | SCK / WS / SD                                         | GPIO32 / GPIO33 / GPIO35     |
+| OLED    | VCC / GND / SDA / SCL                                 | 3V3 / GND / GPIO21 / GPIO22  |
+| PAM8406 | +5V / GND / G in                                      | 5 V rail / GND / GND         |
+| PAM8406 | L in + R in (joined)                                  | GPIO25 (DAC)                 |
+| PAM8406 | L+ L- / R+ R-                                         | Left speaker / Right speaker |
+| LED     | anode (via 220 Ω) / cathode                           | GPIO4 / GND                  |
+| Battery | to TP4056 B+/B-, OUT to MT3608 IN, MT3608 OUT (5.0 V) | 5 V rail                     |
 
 BOOT (GPIO0) is push-to-talk and EN restarts the board. See the full diagram below.
 
@@ -102,21 +102,21 @@ Keep one `.ino` per sketch folder. `secrets.h` and `.env` are git-ignored; never
 
 ## Configuration (top of `server/server.py`)
 
-| Setting | Default | Options |
-|---|---|---|
-| `LLM_MODEL` | `openai/gpt-oss-120b` | `openai/gpt-oss-20b` is faster |
-| `STT_MODEL` | `whisper-large-v3` | `whisper-large-v3-turbo` is faster |
-| `VOICE` | `troy` | autumn, diana, hannah, austin, daniel |
+| Setting     | Default               | Options                               |
+| ----------- | --------------------- | ------------------------------------- |
+| `LLM_MODEL` | `openai/gpt-oss-120b` | `openai/gpt-oss-20b` is faster        |
+| `STT_MODEL` | `whisper-large-v3`    | `whisper-large-v3-turbo` is faster    |
+| `VOICE`     | `troy`                | autumn, diana, hannah, austin, daniel |
 
 ## Troubleshooting
 
-| Problem | Fix |
-|---|---|
-| "Didn't catch that" | Check `/last.wav`; adjust the microphone gain/shift in the firmware; reduce background noise |
-| Wi-Fi connects but server fails | Check port 80 is open in the VM network rules and the token matches |
-| Garbled or noisy speaker | Check amplifier wiring, add a 1000 µF capacitor on the 5 V rail, share one ground |
-| Orpheus returns HTTP 400 | Accept the model terms in the Groq console |
-| Memory allocation errors | Use the plain-HTTP server route (not HTTPS) from the ESP32 |
+| Problem                         | Fix                                                                                          |
+| ------------------------------- | -------------------------------------------------------------------------------------------- |
+| "Didn't catch that"             | Check `/last.wav`; adjust the microphone gain/shift in the firmware; reduce background noise |
+| Wi-Fi connects but server fails | Check port 80 is open in the VM network rules and the token matches                          |
+| Garbled or noisy speaker        | Check amplifier wiring, add a 1000 µF capacitor on the 5 V rail, share one ground            |
+| Orpheus returns HTTP 400        | Accept the model terms in the Groq console                                                   |
+| Memory allocation errors        | Use the plain-HTTP server route (not HTTPS) from the ESP32                                   |
 
 ## Roadmap
 
